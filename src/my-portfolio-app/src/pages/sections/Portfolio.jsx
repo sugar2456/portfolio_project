@@ -7,7 +7,7 @@ function Portfolio() {
       <div className="section-content">
         <PortfolioCard
           title="バイタルマーカー解析アプリ"
-          image={process.env.PUBLIC_URL + '/images/vital_app_icon.png'}
+          image={import.meta.env.BASE_URL + 'images/vital_app_icon.png'}
           description="FitbitのWeb APIから生体データを取得し、グラフ化・解析するアプリです。"
           platform="macOS / Windows"
           repository="https://github.com/sugar2456/vital_data_viewer_app"

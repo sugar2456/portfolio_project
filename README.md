@@ -1,48 +1,42 @@
 # ポートフォリオ用リポジトリ
 
-github pagesでホスト予定
+React + Vite で制作した個人サイトです。
 
+公開先: https://sato-engineer.com/
 
-# セットアップ
+## ローカル開発
 
+Node.js 24（24.15以降）を使用します。
 
+```sh
+cd src/my-portfolio-app
+npm ci
+npm run dev
 ```
+
+http://localhost:3000/ で確認できます。
+
+## Dockerで開発する場合
+
+```sh
 docker build -t my-portfolio-app .
-```
-
-以下のシェルでコンテナの中にアクセス
-```
 sh start.sh
 ```
 
-モジュールをインストール
-```
-npm install
-```
+依存関係を変更した場合はイメージを再ビルドしてください。
 
-サーバを起動
+## テスト・ビルド
 
-```
-npm start
-```
-
-# github pagesにデプロイ
-
-```
-npm run deploy
+```sh
+cd src/my-portfolio-app
+npm test
+npm run build
+npm run preview
 ```
 
-サイトURL
-https://sugar2456.github.io/portfolio_project/
+## デプロイ・依存関係の監視
 
-# トラブルシューティング
+masterへのマージ後、GitHub Actionsでテスト、依存関係の監査、ビルドを行い、`dist/`をGitHub Pagesに公開します。
+PRでもテストとビルドを実行しますが、デプロイは行いません。
 
-コンテナの中でファイルを作成すると
-rootユーザでファイルが作成される
-
-ホスト側でgitによるブランチ切り替えやファイルの削除ができなくなるので、
-以下のコマンドでファイルの所有者を変更すること
-
-```
-sudo chown -R $USER:$USER .
-```
+Dependabotはnpm、GitHub Actions、Dockerの更新を週1回確認し、更新があればPRを作成します。
