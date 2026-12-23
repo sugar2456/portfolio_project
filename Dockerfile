@@ -1,22 +1,12 @@
 FROM node:24-bookworm-slim
 
 WORKDIR /app/my-portfolio-app
+RUN chown node:node /app/my-portfolio-app
+USER node
 
-COPY ./src/my-portfolio-app/package*.json ./
-COPY ./src/my-portfolio-app .
+COPY --chown=node:node ./src/my-portfolio-app/package*.json ./
+RUN npm ci
+COPY --chown=node:node ./src/my-portfolio-app ./
 
-RUN echo "module.exports = { \
-purge: ['./src/**/*.{js,jsx,ts,tsx}', './public/index.html'], \
-darkMode: false, \
-theme: { \
-    extend: {}, \
-}, \
-variants: { \
-    extend: {}, \
-}, \
-plugins: [], \
-}" > tailwind.config.js
-
-RUN echo "@tailwind base; \
-@tailwind components; \
-@tailwind utilities;" > src/index.css
+EXPOSE 3000
+CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
